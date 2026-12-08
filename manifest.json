@@ -1,7 +1,7 @@
 {
-  "name": "마르투스QT",
-  "short_name": "마르투스QT",
-  "description": "날마다 주님과 함께하는 마르투스 큐티 모임",
+  "name": "일대일QT",
+  "short_name": "일대일QT",
+  "description": "날마다 주님과 함께하는 일대일 묵상",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
