@@ -5,14 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="날마다 주님과 QT">
-    <meta name="theme-color" content="#F7F5F0">
-    <title>날마다 주님과 - 큐티 모임</title>
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="마르투스QT">
+    <meta name="theme-color" content="#2D5A43">
+    <title>마르투스QT - 날마다 주님과</title>
+
+    <!-- PWA 설정 -->
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Pretendard Dynamic Subset (모바일 경량화) -->
+    <!-- Pretendard Dynamic Subset -->
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
 
     <script>
@@ -66,16 +70,12 @@
         @media (min-width: 640px) {
             body { background-color: #E7E3DA; }
         }
-        /* iOS 입력창 자동 확대 방지 */
-        input, textarea, select {
-            font-size: 16px !important;
-        }
+        input, textarea, select { font-size: 16px !important; }
         @media (min-width: 640px) {
             input, textarea, select { font-size: 14px !important; }
         }
         .safe-pb { padding-bottom: calc(5.5rem + var(--safe-bottom)); }
         .nav-safe-pb { padding-bottom: calc(0.6rem + var(--safe-bottom)); }
-
         .thin-scrollbar::-webkit-scrollbar { height: 5px; width: 5px; }
         .thin-scrollbar::-webkit-scrollbar-track { background: #F1EFE9; border-radius: 9999px; }
         .thin-scrollbar::-webkit-scrollbar-thumb { background: #CFCBC2; border-radius: 9999px; }
@@ -99,12 +99,6 @@
         }
         .animate-shake { animation: shake 0.22s ease-in-out 2; }
     </style>
-    <link rel="manifest" href="/manifest.json">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <meta name="theme-color" content="#2D5A43">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="마르투스QT">
 </head>
 <body class="min-h-screen flex justify-center text-stone-800 selection:bg-sage-100 selection:text-sage-800">
 
@@ -118,8 +112,8 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
                 </svg>
             </div>
-            <p class="text-sage-800 font-bold text-base tracking-tight">날마다 주님과</p>
-            <p class="text-stone-400 text-xs mt-1">묵상 공간을 준비하고 있어요...</p>
+            <p class="text-sage-800 font-bold text-base tracking-tight">마르투스QT</p>
+            <p class="text-stone-400 text-xs mt-1">묵상과 말씀 읽기 공간을 준비하고 있어요...</p>
         </div>
 
         <!-- ==================== 1. 온보딩 (로그인 / 신규 등록) ==================== -->
@@ -131,11 +125,11 @@
                     </svg>
                 </div>
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warm-100/90 text-warm-700 text-[11px] font-bold tracking-tight mb-2.5">
-                    날마다 주님과 · 2026년 11-12월호
+                    날마다 주님과 · 매일 말씀 읽기
                 </span>
                 <h1 id="onboarding-group-title" class="text-2xl font-extrabold text-stone-800 tracking-tight">마르투스QT</h1>
                 <p class="text-stone-500 text-[13px] mt-2 leading-relaxed">
-                    매일 말씀을 읽고 짧은 묵상을 나누며<br>서로의 큐티를 응원하는 공간입니다.
+                    매일 말씀을 읽고 짧은 묵상을 나누며<br>서로의 큐티와 통독을 응원하는 공간입니다.
                 </p>
             </div>
 
@@ -292,6 +286,36 @@
                         <div id="passage-body" class="text-[13.5px] text-sage-50/95 leading-[1.7] whitespace-pre-line bg-black/15 border border-white/10 rounded-2xl p-4 relative z-10"></div>
                     </div>
 
+                    <!-- [신규] 오늘의 말씀 읽기 (일일 성경 통독) 카드 -->
+                    <div class="bg-paper rounded-[28px] p-5 shadow-soft border border-stone-200/70 space-y-3.5">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-1.5 mb-1">
+                                    <span class="text-sm">📖</span>
+                                    <h3 class="text-xs font-bold text-sage-700 tracking-tight">오늘의 말씀 읽기</h3>
+                                </div>
+                                <p id="reading-range-display" class="text-[17px] font-extrabold text-stone-800 tracking-tight leading-snug">
+                                    등록된 읽기 분량이 없습니다
+                                </p>
+                                <p id="reading-note-display" class="hidden text-xs text-stone-500 mt-1 leading-relaxed"></p>
+                            </div>
+                            <button type="button" id="reading-toggle-btn" onclick="toggleBibleReadingCheck()"
+                                class="shrink-0 px-3.5 py-2.5 rounded-2xl text-xs font-bold transition active:scale-95 bg-warm-50 text-warm-700 border border-warm-100 hover:bg-warm-100">
+                                읽기 완료 체크
+                            </button>
+                        </div>
+
+                        <!-- 완료 멤버 현황 -->
+                        <div class="pt-3 border-t border-stone-100">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[11px] font-semibold text-stone-400">
+                                    말씀 읽기 완료 <strong id="reading-done-count" class="text-sage-700 ml-0.5">0</strong>명
+                                </span>
+                            </div>
+                            <div id="reading-done-chips" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+                    </div>
+
                     <!-- 나의 묵상 작성 카드 -->
                     <div class="bg-paper rounded-[28px] p-5 shadow-soft border border-stone-200/70">
                         <div class="flex items-center justify-between mb-3">
@@ -369,15 +393,20 @@
                         </div>
 
                         <!-- 달성률 요약 -->
-                        <div class="bg-paper rounded-[28px] p-5 shadow-soft border border-stone-200/70">
-                            <div class="flex items-end justify-between mb-3">
+                        <div class="bg-paper rounded-[28px] p-5 shadow-soft border border-stone-200/70 space-y-3">
+                            <div class="flex items-end justify-between">
                                 <div>
                                     <p class="text-xs font-semibold text-stone-400">이날의 큐티 달성률</p>
                                     <p class="text-3xl font-extrabold text-sage-700 tracking-tight mt-0.5"><span id="status-percent">0</span><span class="text-lg font-bold ml-0.5">%</span></p>
                                 </div>
-                                <div class="flex items-center gap-1.5 text-xs font-bold">
-                                    <span class="text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2.5 py-1 rounded-xl">완료 <span id="status-done-count">0</span></span>
-                                    <span class="text-warm-700 bg-warm-50 border border-warm-100 px-2.5 py-1 rounded-xl">미완료 <span id="status-undone-count">0</span></span>
+                                <div class="flex flex-col items-end gap-1.5">
+                                    <div class="flex items-center gap-1.5 text-xs font-bold">
+                                        <span class="text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2.5 py-1 rounded-xl">완료 <span id="status-done-count">0</span></span>
+                                        <span class="text-warm-700 bg-warm-50 border border-warm-100 px-2.5 py-1 rounded-xl">미완료 <span id="status-undone-count">0</span></span>
+                                    </div>
+                                    <span class="text-[11px] font-bold text-sage-700 bg-sage-50 border border-sage-100 px-2.5 py-0.5 rounded-full">
+                                        📖 말씀 읽기 완료 <span id="status-reading-done-count">0</span>명
+                                    </span>
                                 </div>
                             </div>
                             <div class="w-full h-2.5 bg-stone-100 rounded-full overflow-hidden">
@@ -404,6 +433,18 @@
 
                     <!-- [뷰 B] 월간 출석부 -->
                     <div id="status-monthly-view" class="hidden space-y-4">
+                        <!-- [신규] QT 출석부 / 말씀 읽기 출석부 전환 -->
+                        <div class="bg-stone-100 p-1 rounded-2xl grid grid-cols-2 gap-1">
+                            <button type="button" id="btn-monthly-qt" onclick="setMonthlyMode('qt')"
+                                class="py-2 rounded-xl text-xs font-bold bg-white text-sage-700 shadow-sm transition">
+                                QT 출석부
+                            </button>
+                            <button type="button" id="btn-monthly-reading" onclick="setMonthlyMode('reading')"
+                                class="py-2 rounded-xl text-xs font-semibold text-stone-500 hover:text-stone-700 transition">
+                                📖 말씀 읽기 출석부
+                            </button>
+                        </div>
+
                         <div class="bg-paper rounded-2xl p-3 shadow-soft border border-stone-200/70 space-y-2.5">
                             <div class="flex items-center justify-between">
                                 <button type="button" id="month-prev-btn" class="w-9 h-9 rounded-xl hover:bg-stone-100 text-stone-600 flex items-center justify-center transition">
@@ -422,8 +463,8 @@
 
                         <div class="bg-paper rounded-[28px] p-4 shadow-soft border border-stone-200/70">
                             <div class="flex items-center justify-between mb-3 px-0.5">
-                                <span class="text-xs font-bold text-stone-700">멤버별 월간 출석부</span>
-                                <span class="text-[11px] text-stone-400">좌우 스크롤 · 체크 클릭 시 묵상</span>
+                                <span id="monthly-grid-subtitle" class="text-xs font-bold text-stone-700">멤버별 월간 QT 출석부</span>
+                                <span id="monthly-grid-hint" class="text-[11px] text-stone-400">좌우 스크롤 · 체크 클릭 시 묵상</span>
                             </div>
                             <div id="monthly-grid-container" class="overflow-x-auto thin-scrollbar pb-2"></div>
                         </div>
@@ -435,7 +476,7 @@
                     <div class="bg-gradient-to-r from-sage-800 to-sage-700 text-white rounded-[26px] p-4 shadow-float flex items-center justify-between gap-2">
                         <div>
                             <span class="text-[10px] bg-white/15 px-2.5 py-0.5 rounded-full font-bold tracking-wide">ADMIN MODE</span>
-                            <h2 class="text-base font-bold mt-1">날마다 주님과 관리자</h2>
+                            <h2 class="text-base font-bold mt-1">마르투스QT 관리자</h2>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
                             <button type="button" onclick="switchTab('today')"
@@ -464,69 +505,146 @@
                         </button>
                     </div>
 
-                    <!-- [패널 1] 말씀 관리 -->
+                    <!-- [패널 1] 말씀 관리 (QT 말씀 관리 / 말씀 읽기 분량 관리) -->
                     <div id="admin-panel-passages" class="space-y-4">
-                        <div class="bg-paper rounded-[28px] p-5 shadow-soft border border-stone-200/70 space-y-4">
-                            <div class="bg-stone-100 p-1 rounded-2xl grid grid-cols-2 gap-1">
-                                <button type="button" id="btn-mode-bulk" onclick="setManageMode('bulk')"
-                                    class="py-2 rounded-xl text-xs font-bold bg-white text-sage-700 shadow-sm transition">
-                                    한 달 치 일괄 등록
-                                </button>
-                                <button type="button" id="btn-mode-single" onclick="setManageMode('single')"
-                                    class="py-2 rounded-xl text-xs font-semibold text-stone-500 transition">
-                                    하루씩 등록/수정
-                                </button>
-                            </div>
-
-                            <div id="manage-mode-bulk" class="space-y-3">
-                                <div class="text-xs text-stone-500 leading-relaxed">
-                                    <strong>‘날마다 주님과’</strong> 목차를 한 줄에 하루씩 붙여넣으세요.<br>
-                                    <code class="text-[11px] bg-stone-100 text-sage-800 font-semibold px-2 py-0.5 rounded-md mt-1.5 inline-block">YYYY-MM-DD | 성경본문 | 제목 | 내용(선택)</code>
-                                </div>
-                                <textarea id="bulk-passages-input" rows="5"
-                                    placeholder="2026-11-23 | 시편 23:1-6 | 여호와는 나의 목자&#10;2026-11-24 | 잠언 3:5-6 | 마음을 다하여 신뢰하라"
-                                    class="w-full p-3.5 rounded-2xl bg-stone-50 border border-stone-200 font-mono leading-relaxed focus:outline-none focus:ring-2 focus:ring-sage-600/30 focus:border-sage-600 focus:bg-white transition"></textarea>
-                                <button type="button" id="bulk-passages-save-btn"
-                                    class="w-full py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 active:scale-[0.98] text-white text-sm font-bold shadow-sm transition">
-                                    일괄 등록하기
-                                </button>
-                            </div>
-
-                            <form id="single-passage-form" class="hidden space-y-3">
-                                <div>
-                                    <label class="block text-xs font-semibold text-stone-600 mb-1">날짜</label>
-                                    <input type="date" id="sp-date" required class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 focus:outline-none focus:border-sage-600">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-stone-600 mb-1">성경 본문 범위</label>
-                                    <input type="text" id="sp-ref" required placeholder="예: 시편 23:1-6" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 focus:outline-none focus:border-sage-600">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-stone-600 mb-1">큐티 제목</label>
-                                    <input type="text" id="sp-title" required placeholder="예: 여호와는 나의 목자" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 focus:outline-none focus:border-sage-600">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-stone-600 mb-1">말씀 본문 / 메모 <span class="text-stone-400 font-normal">(선택)</span></label>
-                                    <textarea id="sp-body" rows="3" placeholder="책이 있다면 비워두셔도 괜찮습니다." class="w-full p-3 rounded-xl bg-stone-50 border border-stone-200 resize-none focus:outline-none focus:border-sage-600"></textarea>
-                                </div>
-                                <button type="submit" class="w-full py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 active:scale-[0.98] text-white text-sm font-bold shadow-sm transition">
-                                    말씀 저장하기
-                                </button>
-                            </form>
+                        <!-- 상위 전환 탭 -->
+                        <div class="bg-stone-100 p-1 rounded-2xl grid grid-cols-2 gap-1">
+                            <button type="button" id="btn-admin-qt-passages" onclick="setAdminPassageSection('qt')"
+                                class="py-2.5 rounded-xl text-xs font-bold bg-white text-sage-700 shadow-sm transition">
+                                QT 말씀 관리
+                            </button>
+                            <button type="button" id="btn-admin-bible-readings" onclick="setAdminPassageSection('reading')"
+                                class="py-2.5 rounded-xl text-xs font-semibold text-stone-500 hover:text-stone-700 transition">
+                                📖 말씀 읽기 분량 관리
+                            </button>
                         </div>
 
-                        <div class="bg-paper rounded-[28px] p-5 shadow-soft border border-stone-200/70 space-y-3">
-                            <div class="flex items-center justify-between flex-wrap gap-2">
-                                <h3 class="text-sm font-bold text-stone-800">
-                                    등록된 말씀 <span id="passage-filtered-count" class="text-sage-600 ml-0.5">0</span>
-                                </h3>
-                                <div class="flex gap-1">
-                                    <button type="button" onclick="setPassageFilter('2026-11')" data-pfilter="2026-11" class="pfilter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-sage-600 text-white transition">11월</button>
-                                    <button type="button" onclick="setPassageFilter('2026-12')" data-pfilter="2026-12" class="pfilter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-stone-100 text-stone-600 transition">12월</button>
-                                    <button type="button" onclick="setPassageFilter('all')" data-pfilter="all" class="pfilter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-stone-100 text-stone-600 transition">전체</button>
+                        <!-- [서브 A] QT 말씀 관리 -->
+                        <div id="admin-section-qt" class="space-y-4">
+                            <div class="bg-paper rounded-[28px] p-5 shadow-soft border border-stone-200/70 space-y-4">
+                                <div class="bg-stone-100 p-1 rounded-2xl grid grid-cols-2 gap-1">
+                                    <button type="button" id="btn-mode-bulk" onclick="setManageMode('bulk')"
+                                        class="py-2 rounded-xl text-xs font-bold bg-white text-sage-700 shadow-sm transition">
+                                        한 달 치 일괄 등록
+                                    </button>
+                                    <button type="button" id="btn-mode-single" onclick="setManageMode('single')"
+                                        class="py-2 rounded-xl text-xs font-semibold text-stone-500 transition">
+                                        하루씩 등록/수정
+                                    </button>
                                 </div>
+
+                                <div id="manage-mode-bulk" class="space-y-3">
+                                    <div class="text-xs text-stone-500 leading-relaxed">
+                                        <strong>‘날마다 주님과’</strong> 목차를 한 줄에 하루씩 붙여넣으세요.<br>
+                                        <code class="text-[11px] bg-stone-100 text-sage-800 font-semibold px-2 py-0.5 rounded-md mt-1.5 inline-block">YYYY-MM-DD | 성경본문 | 제목 | 내용(선택)</code>
+                                    </div>
+                                    <textarea id="bulk-passages-input" rows="5"
+                                        placeholder="2026-12-08 | 시편 23:1-6 | 여호와는 나의 목자&#10;2026-12-09 | 잠언 3:5-6 | 마음을 다하여 신뢰하라"
+                                        class="w-full p-3.5 rounded-2xl bg-stone-50 border border-stone-200 font-mono leading-relaxed focus:outline-none focus:ring-2 focus:ring-sage-600/30 focus:border-sage-600 focus:bg-white transition"></textarea>
+                                    <button type="button" id="bulk-passages-save-btn"
+                                        class="w-full py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 active:scale-[0.98] text-white text-sm font-bold shadow-sm transition">
+                                        일괄 등록하기
+                                    </button>
+                                </div>
+
+                                <form id="single-passage-form" class="hidden space-y-3">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-stone-600 mb-1">날짜</label>
+                                        <input type="date" id="sp-date" required class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 focus:outline-none focus:border-sage-600">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-stone-600 mb-1">성경 본문 범위</label>
+                                        <input type="text" id="sp-ref" required placeholder="예: 시편 23:1-6" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 focus:outline-none focus:border-sage-600">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-stone-600 mb-1">큐티 제목</label>
+                                        <input type="text" id="sp-title" required placeholder="예: 여호와는 나의 목자" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 focus:outline-none focus:border-sage-600">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-stone-600 mb-1">말씀 본문 / 메모 <span class="text-stone-400 font-normal">(선택)</span></label>
+                                        <textarea id="sp-body" rows="3" placeholder="책이 있다면 비워두셔도 괜찮습니다." class="w-full p-3 rounded-xl bg-stone-50 border border-stone-200 resize-none focus:outline-none focus:border-sage-600"></textarea>
+                                    </div>
+                                    <button type="submit" class="w-full py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 active:scale-[0.98] text-white text-sm font-bold shadow-sm transition">
+                                        말씀 저장하기
+                                    </button>
+                                </form>
                             </div>
-                            <div id="admin-passage-list" class="max-h-64 overflow-y-auto thin-scrollbar space-y-2 pr-1"></div>
+
+                            <div class="bg-paper rounded-[28px] p-5 shadow-soft border border-stone-200/70 space-y-3">
+                                <div class="flex items-center justify-between flex-wrap gap-2">
+                                    <h3 class="text-sm font-bold text-stone-800">
+                                        등록된 QT 말씀 <span id="passage-filtered-count" class="text-sage-600 ml-0.5">0</span>
+                                    </h3>
+                                    <div class="flex gap-1">
+                                        <button type="button" onclick="setPassageFilter('2026-11')" data-pfilter="2026-11" class="pfilter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-stone-100 text-stone-600 transition">11월</button>
+                                        <button type="button" onclick="setPassageFilter('2026-12')" data-pfilter="2026-12" class="pfilter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-sage-600 text-white transition">12월</button>
+                                        <button type="button" onclick="setPassageFilter('all')" data-pfilter="all" class="pfilter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-stone-100 text-stone-600 transition">전체</button>
+                                    </div>
+                                </div>
+                                <div id="admin-passage-list" class="max-h-64 overflow-y-auto thin-scrollbar space-y-2 pr-1"></div>
+                            </div>
+                        </div>
+
+                        <!-- [서브 B] 말씀 읽기 분량 관리 (신규) -->
+                        <div id="admin-section-reading" class="hidden space-y-4">
+                            <div class="bg-paper rounded-[28px] p-5 shadow-soft border border-stone-200/70 space-y-4">
+                                <div class="bg-stone-100 p-1 rounded-2xl grid grid-cols-2 gap-1">
+                                    <button type="button" id="btn-reading-mode-bulk" onclick="setReadingManageMode('bulk')"
+                                        class="py-2 rounded-xl text-xs font-bold bg-white text-sage-700 shadow-sm transition">
+                                        한 달 치 일괄 등록
+                                    </button>
+                                    <button type="button" id="btn-reading-mode-single" onclick="setReadingManageMode('single')"
+                                        class="py-2 rounded-xl text-xs font-semibold text-stone-500 transition">
+                                        하루씩 등록/수정
+                                    </button>
+                                </div>
+
+                                <div id="reading-manage-mode-bulk" class="space-y-3">
+                                    <div class="text-xs text-stone-500 leading-relaxed">
+                                        매일 성경 통독 분량을 한 줄에 하루씩 붙여넣으세요.<br>
+                                        <code class="text-[11px] bg-stone-100 text-sage-800 font-semibold px-2 py-0.5 rounded-md mt-1.5 inline-block">YYYY-MM-DD | 읽기 분량 | 메모(선택)</code>
+                                    </div>
+                                    <textarea id="bulk-readings-input" rows="5"
+                                        placeholder="2026-12-08 | 창세기 1-3장 | 천지창조&#10;2026-12-09 | 창세기 4-6장"
+                                        class="w-full p-3.5 rounded-2xl bg-stone-50 border border-stone-200 font-mono leading-relaxed focus:outline-none focus:ring-2 focus:ring-sage-600/30 focus:border-sage-600 focus:bg-white transition"></textarea>
+                                    <button type="button" id="bulk-readings-save-btn"
+                                        class="w-full py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 active:scale-[0.98] text-white text-sm font-bold shadow-sm transition">
+                                        읽기 분량 일괄 등록하기
+                                    </button>
+                                </div>
+
+                                <form id="single-reading-form" class="hidden space-y-3">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-stone-600 mb-1">날짜</label>
+                                        <input type="date" id="sr-date" required class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 focus:outline-none focus:border-sage-600">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-stone-600 mb-1">읽기 분량</label>
+                                        <input type="text" id="sr-range" required placeholder="예: 창세기 1-3장" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 focus:outline-none focus:border-sage-600">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-stone-600 mb-1">메모 <span class="text-stone-400 font-normal">(선택)</span></label>
+                                        <input type="text" id="sr-note" placeholder="예: 천지창조와 인간의 타락" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 focus:outline-none focus:border-sage-600">
+                                    </div>
+                                    <button type="submit" class="w-full py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 active:scale-[0.98] text-white text-sm font-bold shadow-sm transition">
+                                        읽기 분량 저장하기
+                                    </button>
+                                </form>
+                            </div>
+
+                            <div class="bg-paper rounded-[28px] p-5 shadow-soft border border-stone-200/70 space-y-3">
+                                <div class="flex items-center justify-between flex-wrap gap-2">
+                                    <h3 class="text-sm font-bold text-stone-800">
+                                        등록된 읽기 분량 <span id="reading-filtered-count" class="text-sage-600 ml-0.5">0</span>
+                                    </h3>
+                                    <div class="flex gap-1">
+                                        <button type="button" onclick="setReadingFilter('2026-11')" data-rfilter="2026-11" class="rfilter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-stone-100 text-stone-600 transition">11월</button>
+                                        <button type="button" onclick="setReadingFilter('2026-12')" data-rfilter="2026-12" class="rfilter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-sage-600 text-white transition">12월</button>
+                                        <button type="button" onclick="setReadingFilter('all')" data-rfilter="all" class="rfilter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-stone-100 text-stone-600 transition">전체</button>
+                                    </div>
+                                </div>
+                                <div id="admin-reading-list" class="max-h-64 overflow-y-auto thin-scrollbar space-y-2 pr-1"></div>
+                            </div>
                         </div>
                     </div>
 
@@ -578,7 +696,7 @@
                             <div class="space-y-2 pt-1">
                                 <button type="button" onclick="openResetConfirmModal('members_entries')"
                                     class="w-full py-3 px-4 rounded-xl bg-white hover:bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold transition text-left flex items-center justify-between">
-                                    <span>회원 및 묵상 기록만 초기화 <span class="font-normal text-rose-400">(말씀 유지)</span></span>
+                                    <span>회원·묵상·읽기 체크만 초기화 <span class="font-normal text-rose-400">(말씀·분량 유지)</span></span>
                                     <span>→</span>
                                 </button>
                                 <button type="button" onclick="openResetConfirmModal('all')"
@@ -613,7 +731,7 @@
             </nav>
         </div>
 
-        <!-- ==================== 모달 1: 묵상 상세 보기 (바텀시트) ==================== -->
+        <!-- ==================== 모달 1: 묵상 상세 보기 ==================== -->
         <div id="qt-detail-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
             <div class="bg-paper w-full sm:max-w-sm rounded-t-[30px] sm:rounded-[28px] px-6 pt-3 pb-7 shadow-2xl animate-sheet-up">
                 <div class="w-10 h-1 bg-stone-200 rounded-full mx-auto mb-4 sm:hidden"></div>
@@ -727,11 +845,11 @@
             </div>
         </div>
 
-        <!-- ==================== 모달 5: 통합 확인 모달 (묵상 삭제 / 멤버 제거 / 초기화) ==================== -->
+        <!-- ==================== 모달 5: 통합 확인 모달 ==================== -->
         <div id="confirm-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
             <div class="bg-paper w-full max-w-xs rounded-[28px] p-6 shadow-2xl animate-fade-up space-y-4">
                 <div class="text-center">
-                    <div id="confirm-modal-icon" class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
                     </div>
                     <h4 id="confirm-modal-title" class="text-base font-bold text-stone-800"></h4>
@@ -744,9 +862,26 @@
             </div>
         </div>
 
+        <!-- ==================== 모달 6: PWA 설치 안내 모달 ==================== -->
+        <div id="pwa-guide-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="bg-paper w-full max-w-xs rounded-[28px] p-6 shadow-2xl animate-fade-up space-y-4">
+                <div class="flex items-center justify-between">
+                    <h4 class="text-base font-bold text-stone-800">📲 앱 설치 방법</h4>
+                    <button type="button" onclick="closeModal('pwa-guide-modal')" class="w-8 h-8 rounded-full bg-stone-100 text-stone-500 flex items-center justify-center text-sm font-bold">✕</button>
+                </div>
+                <p id="pwa-guide-text" class="text-xs text-stone-600 leading-relaxed whitespace-pre-line bg-cream p-4 rounded-2xl"></p>
+                <button type="button" onclick="closeModal('pwa-guide-modal')" class="w-full py-3 rounded-2xl bg-sage-600 text-white text-xs font-bold">확인</button>
+            </div>
+        </div>
+
         <!-- 토스트 알림 -->
         <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-[60] w-[90%] max-w-sm pointer-events-none flex flex-col items-center gap-2"></div>
     </div>
+
+    <!-- 하단 PWA 앱 설치 버튼 -->
+    <button id="pwa-install-btn" style="display:none; position:fixed; bottom:84px; left:50%; transform:translateX(-50%); z-index:45; background:#2D5A43; color:#fff; border:none; border-radius:999px; padding:11px 20px; font-size:13px; font-weight:700; box-shadow:0 6px 20px rgba(0,0,0,0.22); cursor:pointer;">
+        📲 마르투스QT 앱으로 설치하기
+    </button>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -781,6 +916,7 @@
         const getLocalDateString = (d = new Date()) =>
             `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
         const todayInitial = getLocalDateString(nowObj);
+        const currentMonthFilter = `${nowObj.getFullYear()}-${String(nowObj.getMonth() + 1).padStart(2, '0')}`;
 
         const state = {
             currentMemberId: null,
@@ -788,17 +924,23 @@
             authTab: 'login',
             currentTab: 'today',
             adminSubTab: 'passages',
+            adminPassageSection: 'qt', // 'qt' | 'reading'
             statusViewMode: 'daily',
+            monthlyMode: 'qt', // 'qt' | 'reading'
             selectedQtDate: todayInitial,
             selectedStatusDate: todayInitial,
             selectedYear: nowObj.getFullYear(),
             selectedMonth: nowObj.getMonth() + 1,
             manageMode: 'bulk',
-            passageFilter: `${nowObj.getFullYear()}-${String(nowObj.getMonth() + 1).padStart(2, '0')}`,
+            readingManageMode: 'bulk',
+            passageFilter: currentMonthFilter,
+            readingFilter: currentMonthFilter,
             settings: { groupName: '마르투스QT', adminPin: '0000' },
             members: [],
             passages: {},
-            entries: []
+            entries: [],
+            bibleReadings: {}, // { 'YYYY-MM-DD': { date, range, note } }
+            bibleChecks: []    // [{ id, date, memberId, checkedAt }]
         };
 
         // ------------------------------------------------------------
@@ -844,7 +986,6 @@
         // ------------------------------------------------------------
         window.closeModal = (id) => $(id).classList.add('hidden');
 
-        // 배경 클릭 시 모달 닫기
         document.querySelectorAll('.modal-backdrop').forEach(el => {
             el.addEventListener('click', (e) => {
                 if (e.target === el) el.classList.add('hidden');
@@ -913,10 +1054,25 @@
             renderStatusTab();
         };
 
+        window.setMonthlyMode = (mode) => {
+            state.monthlyMode = mode;
+            $('btn-monthly-qt').className = `py-2 rounded-xl text-xs transition ${mode === 'qt' ? TAB_ACTIVE : TAB_IDLE}`;
+            $('btn-monthly-reading').className = `py-2 rounded-xl text-xs transition ${mode === 'reading' ? TAB_ACTIVE : TAB_IDLE}`;
+            renderMonthlyGrid();
+        };
+
         window.selectMonthQuick = (year, month) => {
             state.selectedYear = year;
             state.selectedMonth = month;
             renderMonthlyGrid();
+        };
+
+        window.setAdminPassageSection = (sec) => {
+            state.adminPassageSection = sec;
+            $('btn-admin-qt-passages').className = `py-2.5 rounded-xl text-xs transition ${sec === 'qt' ? TAB_ACTIVE : TAB_IDLE}`;
+            $('btn-admin-bible-readings').className = `py-2.5 rounded-xl text-xs transition ${sec === 'reading' ? TAB_ACTIVE : TAB_IDLE}`;
+            $('admin-section-qt').classList.toggle('hidden', sec !== 'qt');
+            $('admin-section-reading').classList.toggle('hidden', sec !== 'reading');
         };
 
         window.setManageMode = (mode) => {
@@ -928,6 +1084,15 @@
             if (mode === 'single' && !$('sp-date').value) $('sp-date').value = getLocalDateString();
         };
 
+        window.setReadingManageMode = (mode) => {
+            state.readingManageMode = mode;
+            $('btn-reading-mode-bulk').className = `py-2 rounded-xl text-xs transition ${mode === 'bulk' ? TAB_ACTIVE : TAB_IDLE}`;
+            $('btn-reading-mode-single').className = `py-2 rounded-xl text-xs transition ${mode === 'single' ? TAB_ACTIVE : TAB_IDLE}`;
+            $('reading-manage-mode-bulk').classList.toggle('hidden', mode !== 'bulk');
+            $('single-reading-form').classList.toggle('hidden', mode !== 'single');
+            if (mode === 'single' && !$('sr-date').value) $('sr-date').value = getLocalDateString();
+        };
+
         window.setPassageFilter = (filterKey) => {
             state.passageFilter = filterKey;
             document.querySelectorAll('.pfilter-btn').forEach(btn => {
@@ -937,10 +1102,19 @@
             renderAdminPassageList();
         };
 
+        window.setReadingFilter = (filterKey) => {
+            state.readingFilter = filterKey;
+            document.querySelectorAll('.rfilter-btn').forEach(btn => {
+                const active = btn.dataset.rfilter === filterKey;
+                btn.className = `rfilter-btn px-2.5 py-1 rounded-full text-[11px] transition ${active ? 'font-bold bg-sage-600 text-white' : 'font-semibold bg-stone-100 text-stone-600'}`;
+            });
+            renderAdminReadingList();
+        };
+
         window.setAdminSubTab = (subTab) => { state.adminSubTab = subTab; renderAdminTab(); };
 
         // ------------------------------------------------------------
-        // 4. 관리자 PIN 키패드 (동적 생성으로 마크업 최적화)
+        // 4. 관리자 PIN 키패드
         // ------------------------------------------------------------
         const keypadKeys = ['1','2','3','4','5','6','7','8','9','초기화','0','⌫'];
         $('pin-keypad').innerHTML = keypadKeys.map(k => {
@@ -1097,10 +1271,10 @@
 
         window.openResetConfirmModal = (scope) => {
             openConfirmModal({
-                title: scope === 'all' ? '전체 데이터를 초기화할까요?' : '회원 및 묵상 기록만 초기화할까요?',
+                title: scope === 'all' ? '전체 데이터를 초기화할까요?' : '회원·묵상·읽기 체크만 초기화할까요?',
                 desc: scope === 'all'
-                    ? '등록된 모든 회원, 묵상 기록, 큐티 말씀이 영구적으로 삭제됩니다.'
-                    : '회원과 묵상 기록이 모두 삭제되며, 등록해 두신 큐티 말씀은 유지됩니다.',
+                    ? '등록된 모든 회원, 묵상 기록, 읽기 체크, 큐티 말씀, 읽기 분량이 영구적으로 삭제됩니다.'
+                    : '회원과 묵상 기록, 말씀 읽기 체크가 모두 삭제되며, 등록해 두신 큐티 말씀과 읽기 분량은 유지됩니다.',
                 buttonText: '네, 초기화합니다',
                 onConfirm: async () => {
                     if (!authUser) return;
@@ -1108,7 +1282,11 @@
                     try {
                         await deleteCollectionDocs('members');
                         await deleteCollectionDocs('qt_entries');
-                        if (scope === 'all') await deleteCollectionDocs('qt_passages');
+                        await deleteCollectionDocs('bible_checks');
+                        if (scope === 'all') {
+                            await deleteCollectionDocs('qt_passages');
+                            await deleteCollectionDocs('bible_readings');
+                        }
 
                         state.currentMemberId = null;
                         state.isAdminUnlocked = false;
@@ -1118,7 +1296,7 @@
 
                         window.switchTab('today');
                         updateScreenVisibility();
-                        showToast(scope === 'all' ? '전체 데이터가 초기화되었습니다.' : '회원 및 묵상 기록이 초기화되었습니다.');
+                        showToast(scope === 'all' ? '전체 데이터가 초기화되었습니다.' : '회원·묵상·읽기 체크가 초기화되었습니다.');
                     } catch (err) {
                         console.error(err);
                         showToast("초기화 중 오류가 발생했습니다.", "error");
@@ -1133,26 +1311,29 @@
             const member = state.members.find(m => m.id === memberId);
             if (!member) return;
             const entryCount = state.entries.filter(e => e.memberId === memberId).length;
+            const checkCount = state.bibleChecks.filter(c => c.memberId === memberId).length;
             const isSelf = memberId === state.currentMemberId;
 
             openConfirmModal({
                 title: `${member.name}님을 제거할까요?`,
-                desc: `제거 시 ${member.name}님의 프로필과 모든 묵상 기록(${entryCount}건)이 영구적으로 삭제됩니다.${isSelf ? ' (본인 계정이므로 로그인 화면으로 이동합니다.)' : ''}`,
+                desc: `제거 시 ${member.name}님의 프로필, 묵상 기록(${entryCount}건), 말씀 읽기 기록(${checkCount}건)이 영구적으로 삭제됩니다.${isSelf ? ' (본인 계정이므로 로그인 화면으로 이동합니다.)' : ''}`,
                 buttonText: '네, 제거합니다',
                 onConfirm: async () => {
                     if (!authUser) return;
                     try {
                         const targetEntries = state.entries.filter(e => e.memberId === memberId);
+                        const targetChecks = state.bibleChecks.filter(c => c.memberId === memberId);
                         await deleteRefsInChunks([
                             publicDoc('members', memberId),
-                            ...targetEntries.map(e => publicDoc('qt_entries', e.id))
+                            ...targetEntries.map(e => publicDoc('qt_entries', e.id)),
+                            ...targetChecks.map(c => publicDoc('bible_checks', c.id))
                         ]);
                         if (state.currentMemberId === memberId) {
                             state.currentMemberId = null;
                             storage.set(SESSION_KEY, null);
                             await setDoc(userSessionDoc(authUser.uid), { memberId: null, updatedAt: new Date().toISOString() }, { merge: true });
                         }
-                        showToast(`${member.name}님과 묵상 기록(${targetEntries.length}건)을 제거했습니다.`);
+                        showToast(`${member.name}님과 관련 기록을 제거했습니다.`);
                     } catch (err) {
                         console.error(err);
                         showToast("멤버 제거 중 오류가 발생했습니다.", "error");
@@ -1164,7 +1345,10 @@
         // ------------------------------------------------------------
         // 6. Firebase 초기화 & 실시간 구독
         // ------------------------------------------------------------
-        const loadedFlags = { settings: false, members: false, passages: false, entries: false };
+        const loadedFlags = {
+            settings: false, members: false, passages: false, entries: false,
+            bibleReadings: false, bibleChecks: false
+        };
 
         function checkInitialLoadComplete() {
             if (Object.values(loadedFlags).every(Boolean)) {
@@ -1226,13 +1410,15 @@
         }
 
         function subscribeFirestoreData() {
+            const onErr = (name) => (err) => console.error(`${name} 구독 오류:`, err);
+
             onSnapshot(publicDoc('settings', 'group_config'), onSnapshotUpdate('settings', (snap) => {
                 if (snap.exists()) {
                     const data = snap.data();
                     if (data.groupName) state.settings.groupName = data.groupName;
                     state.settings.adminPin = data.adminPin || '0000';
                 }
-            }));
+            }), onErr('settings'));
 
             onSnapshot(publicCol('members'), onSnapshotUpdate('members', (snap) => {
                 state.members = snap.docs.map(d => ({ id: d.id, ...d.data() }))
@@ -1246,17 +1432,27 @@
                         showToast("등록된 프로필이 삭제되어 로그인 화면으로 이동했습니다.", "info");
                     }
                 }
-            }));
+            }), onErr('members'));
 
             onSnapshot(publicCol('qt_passages'), onSnapshotUpdate('passages', (snap) => {
                 const map = {};
                 snap.docs.forEach(d => { map[d.id] = { date: d.id, ...d.data() }; });
                 state.passages = map;
-            }));
+            }), onErr('qt_passages'));
 
             onSnapshot(publicCol('qt_entries'), onSnapshotUpdate('entries', (snap) => {
                 state.entries = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-            }));
+            }), onErr('qt_entries'));
+
+            onSnapshot(publicCol('bible_readings'), onSnapshotUpdate('bibleReadings', (snap) => {
+                const map = {};
+                snap.docs.forEach(d => { map[d.id] = { date: d.id, ...d.data() }; });
+                state.bibleReadings = map;
+            }), onErr('bible_readings'));
+
+            onSnapshot(publicCol('bible_checks'), onSnapshotUpdate('bibleChecks', (snap) => {
+                state.bibleChecks = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            }), onErr('bible_checks'));
         }
 
         function updateScreenVisibility() {
@@ -1291,6 +1487,7 @@
             $('qt-date-picker').value = targetDate;
             $('qt-go-today').classList.toggle('hidden', targetDate === todayStr);
 
+            // 1) 오늘의 QT 말씀 카드
             const passage = state.passages[targetDate];
             if (passage) {
                 $('passage-title').textContent = passage.title;
@@ -1304,6 +1501,51 @@
                 $('passage-body').textContent = "'날마다 주님과' 해당 날짜의 말씀을 읽고 묵상을 나누어 주세요.";
             }
 
+            // 2) 오늘의 말씀 읽기 카드
+            const reading = state.bibleReadings[targetDate];
+            const rangeEl = $('reading-range-display');
+            const noteEl = $('reading-note-display');
+            if (reading && reading.range) {
+                rangeEl.textContent = reading.range;
+                rangeEl.className = "text-[17px] font-extrabold text-stone-800 tracking-tight leading-snug";
+                if (reading.note && reading.note.trim()) {
+                    noteEl.textContent = reading.note;
+                    noteEl.classList.remove('hidden');
+                } else {
+                    noteEl.classList.add('hidden');
+                }
+            } else {
+                rangeEl.textContent = "등록된 읽기 분량이 없습니다";
+                rangeEl.className = "text-[14px] font-semibold text-stone-400 tracking-tight leading-snug";
+                noteEl.classList.add('hidden');
+            }
+
+            const dateChecks = state.bibleChecks.filter(c => c.date === targetDate);
+            const myChecked = dateChecks.some(c => c.memberId === me.id);
+            const toggleBtn = $('reading-toggle-btn');
+
+            if (myChecked) {
+                toggleBtn.className = "shrink-0 px-3.5 py-2.5 rounded-2xl text-xs font-bold transition active:scale-95 bg-sage-600 text-white shadow-sm hover:bg-sage-700";
+                toggleBtn.textContent = "✓ 읽기 완료";
+            } else {
+                toggleBtn.className = "shrink-0 px-3.5 py-2.5 rounded-2xl text-xs font-bold transition active:scale-95 bg-warm-50 text-warm-700 border border-warm-100 hover:bg-warm-100";
+                toggleBtn.textContent = "읽기 완료 체크";
+            }
+
+            const checkedMembers = dateChecks
+                .map(c => state.members.find(m => m.id === c.memberId))
+                .filter(Boolean);
+            $('reading-done-count').textContent = checkedMembers.length;
+            $('reading-done-chips').innerHTML = checkedMembers.length === 0
+                ? `<span class="text-[11px] text-stone-400">아직 완료한 멤버가 없습니다. 첫 번째로 체크해 보세요!</span>`
+                : checkedMembers.map(m => {
+                    const isMe = m.id === me.id;
+                    return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold ${isMe ? 'bg-sage-600 text-white' : 'bg-sage-50 text-sage-800 border border-sage-100'}">
+                        <span>✓</span><span>${escapeHTML(m.name)}</span>
+                    </span>`;
+                }).join('');
+
+            // 3) 나의 묵상 작성 상태 (등록/수정 후 입력창 자동 비우기 유지)
             const myEntry = state.entries.find(e => e.date === targetDate && e.memberId === me.id);
             const badge = $('my-today-status-badge');
             const inputEl = $('qt-content-input');
@@ -1332,6 +1574,7 @@
                 }
             }
 
+            // 4) 묵상 나눔 피드
             const dateEntries = state.entries
                 .filter(e => e.date === targetDate)
                 .sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
@@ -1382,6 +1625,31 @@
             }).join('');
         }
 
+        // 말씀 읽기 체크 토글
+        window.toggleBibleReadingCheck = async () => {
+            if (!authUser || !state.currentMemberId) return;
+            const date = state.selectedQtDate;
+            const checkId = `${date}_${state.currentMemberId}`;
+            const exists = state.bibleChecks.some(c => c.id === checkId);
+
+            try {
+                if (exists) {
+                    await deleteDoc(publicDoc('bible_checks', checkId));
+                    showToast("말씀 읽기 체크를 취소했습니다.", "info");
+                } else {
+                    await setDoc(publicDoc('bible_checks', checkId), {
+                        date,
+                        memberId: state.currentMemberId,
+                        checkedAt: new Date().toISOString()
+                    });
+                    showToast("오늘의 말씀 읽기를 완료했습니다! 📖");
+                }
+            } catch (err) {
+                console.error(err);
+                showToast("체크 반영 중 오류가 발생했습니다.", "error");
+            }
+        };
+
         window.toggleAmen = async (entryId) => {
             if (!authUser || !state.currentMemberId) return;
             const entry = state.entries.find(e => e.id === entryId);
@@ -1396,6 +1664,7 @@
             }
         };
 
+        // [TAB 2] 현황판
         function renderStatusTab() {
             state.statusViewMode === 'daily' ? renderDailyStatus() : renderMonthlyGrid();
         }
@@ -1409,6 +1678,9 @@
             const entryByMember = Object.fromEntries(
                 state.entries.filter(e => e.date === targetDate).map(e => [e.memberId, e])
             );
+            const readingCheckSet = new Set(
+                state.bibleChecks.filter(c => c.date === targetDate).map(c => c.memberId)
+            );
 
             const completed = [], incomplete = [];
             state.members.forEach(m => entryByMember[m.id]
@@ -1420,11 +1692,14 @@
             $('status-percent').textContent = percent;
             $('status-done-count').textContent = completed.length;
             $('status-undone-count').textContent = incomplete.length;
+            $('status-reading-done-count').textContent = state.members.filter(m => readingCheckSet.has(m.id)).length;
             $('status-progress-bar').style.width = `${percent}%`;
 
             $('status-completed-list').innerHTML = completed.length === 0
                 ? `<div class="bg-paper rounded-2xl p-5 text-center text-xs text-stone-400 border border-stone-200/60">이 날 완료한 멤버가 아직 없습니다</div>`
-                : completed.map(({ member, entry }) => `
+                : completed.map(({ member, entry }) => {
+                    const readDone = readingCheckSet.has(member.id);
+                    return `
                     <button type="button" onclick="openQtDetail('${entry.id}')"
                         class="w-full text-left bg-paper hover:bg-emerald-50/40 active:scale-[0.98] rounded-2xl p-4 shadow-soft border border-emerald-200/60 flex items-center justify-between transition">
                         <div class="flex items-center gap-3 min-w-0">
@@ -1432,7 +1707,10 @@
                                 ${escapeHTML(member.name.charAt(0))}
                             </div>
                             <div class="min-w-0">
-                                <p class="text-sm font-bold text-stone-800 truncate">${escapeHTML(member.name)}</p>
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <p class="text-sm font-bold text-stone-800 truncate">${escapeHTML(member.name)}</p>
+                                    ${readDone ? '<span class="text-[10px] font-bold text-sage-700 bg-sage-50 border border-sage-100 px-1.5 py-0.5 rounded-full">📖 읽기 완료</span>' : ''}
+                                </div>
                                 <p class="text-xs text-stone-500 truncate mt-0.5">${escapeHTML(entry.content)}</p>
                             </div>
                         </div>
@@ -1440,42 +1718,60 @@
                             <span class="inline-block text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">완료</span>
                             <p class="text-[10px] text-stone-400 mt-1">${formatTimeHHMM(entry.updatedAt)}</p>
                         </div>
-                    </button>`).join('');
+                    </button>`;
+                }).join('');
 
             $('status-incomplete-list').innerHTML = incomplete.length === 0
                 ? `<div class="bg-emerald-50/80 rounded-2xl p-4 text-center text-xs text-emerald-700 font-bold">🎉 모든 멤버가 큐티를 완료했습니다!</div>`
-                : incomplete.map(member => `
-                    <div class="bg-paper rounded-2xl p-3.5 shadow-soft border border-stone-200/60 flex items-center justify-between">
-                        <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-2xl bg-stone-100 text-stone-500 font-bold flex items-center justify-center text-sm">
+                : incomplete.map(member => {
+                    const readDone = readingCheckSet.has(member.id);
+                    return `
+                    <div class="bg-paper rounded-2xl p-3.5 shadow-soft border border-stone-200/60 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-9 h-9 rounded-2xl bg-stone-100 text-stone-500 font-bold flex items-center justify-center text-sm shrink-0">
                                 ${escapeHTML(member.name.charAt(0))}
                             </div>
-                            <p class="text-sm font-bold text-stone-700">${escapeHTML(member.name)}</p>
+                            <div class="flex items-center gap-1.5 flex-wrap min-w-0">
+                                <p class="text-sm font-bold text-stone-700 truncate">${escapeHTML(member.name)}</p>
+                                ${readDone ? '<span class="text-[10px] font-bold text-sage-700 bg-sage-50 border border-sage-100 px-1.5 py-0.5 rounded-full">📖 읽기 완료</span>' : ''}
+                            </div>
                         </div>
-                        <span class="text-[11px] font-bold text-warm-700 bg-warm-50 border border-warm-100 px-2.5 py-0.5 rounded-full">미완료</span>
-                    </div>`).join('');
+                        <span class="text-[11px] font-bold text-warm-700 bg-warm-50 border border-warm-100 px-2.5 py-0.5 rounded-full shrink-0">미완료</span>
+                    </div>`;
+                }).join('');
         }
 
         function renderMonthlyGrid() {
-            const { selectedYear: year, selectedMonth: month } = state;
+            const { selectedYear: year, selectedMonth: month, monthlyMode } = state;
             const monthPrefix = `${year}-${String(month).padStart(2, '0')}`;
             const daysInMonth = new Date(year, month, 0).getDate();
             const todayStr = getLocalDateString();
 
-            $('monthly-title-label').textContent = `${year}년 ${month}월 출석부`;
-            const container = $('monthly-grid-container');
+            const isReading = monthlyMode === 'reading';
+            $('monthly-title-label').textContent = `${year}년 ${month}월 ${isReading ? '말씀 읽기 출석부' : 'QT 출석부'}`;
+            $('monthly-grid-subtitle').textContent = isReading ? '멤버별 월간 말씀 읽기 출석부' : '멤버별 월간 QT 출석부';
+            $('monthly-grid-hint').textContent = isReading ? '좌우 스크롤 · 일자별 통독 완료' : '좌우 스크롤 · 체크 클릭 시 묵상';
 
+            const container = $('monthly-grid-container');
             if (state.members.length === 0) {
                 container.innerHTML = `<p class="text-xs text-stone-400 text-center py-6">등록된 멤버가 없습니다.</p>`;
                 return;
             }
 
-            const entryLookup = {};
-            state.entries.forEach(e => {
-                if (e.date?.startsWith(monthPrefix)) {
-                    (entryLookup[e.memberId] ||= {})[e.date] = e.id;
-                }
-            });
+            const lookup = {};
+            if (isReading) {
+                state.bibleChecks.forEach(c => {
+                    if (c.date?.startsWith(monthPrefix)) {
+                        (lookup[c.memberId] ||= {})[c.date] = true;
+                    }
+                });
+            } else {
+                state.entries.forEach(e => {
+                    if (e.date?.startsWith(monthPrefix)) {
+                        (lookup[e.memberId] ||= {})[e.date] = e.id;
+                    }
+                });
+            }
 
             let headerCells = '';
             for (let d = 1; d <= daysInMonth; d++) {
@@ -1484,19 +1780,25 @@
             }
 
             const bodyRows = state.members.map(member => {
-                const memberMap = entryLookup[member.id] || {};
+                const memberMap = lookup[member.id] || {};
                 let completedCount = 0;
                 let dayCells = '';
 
                 for (let d = 1; d <= daysInMonth; d++) {
                     const dStr = `${monthPrefix}-${String(d).padStart(2, '0')}`;
-                    const entryId = memberMap[dStr];
+                    const val = memberMap[dStr];
                     const isToday = dStr === todayStr;
-                    if (entryId) {
+                    if (val) {
                         completedCount++;
-                        dayCells += `<td class="px-1 py-2 text-center ${isToday ? 'bg-sage-50/70' : ''}">
-                            <button type="button" onclick="openQtDetail('${entryId}')" class="w-6 h-6 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-700 inline-flex items-center justify-center text-[11px] font-extrabold transition active:scale-90">✓</button>
-                        </td>`;
+                        if (isReading) {
+                            dayCells += `<td class="px-1 py-2 text-center ${isToday ? 'bg-sage-50/70' : ''}">
+                                <span class="w-6 h-6 rounded-lg bg-sage-100 text-sage-700 inline-flex items-center justify-center text-[11px] font-extrabold">✓</span>
+                            </td>`;
+                        } else {
+                            dayCells += `<td class="px-1 py-2 text-center ${isToday ? 'bg-sage-50/70' : ''}">
+                                <button type="button" onclick="openQtDetail('${val}')" class="w-6 h-6 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-700 inline-flex items-center justify-center text-[11px] font-extrabold transition active:scale-90">✓</button>
+                            </td>`;
+                        }
                     } else {
                         dayCells += `<td class="px-1 py-2 text-center text-stone-300 text-sm select-none ${isToday ? 'bg-sage-50/70' : ''}">·</td>`;
                     }
@@ -1536,6 +1838,7 @@
             $('qt-detail-modal').classList.remove('hidden');
         };
 
+        // [TAB 3] 관리자 뷰
         function renderAdminTab() {
             document.querySelectorAll('.admin-subtab-btn').forEach(btn => {
                 const active = btn.dataset.adminSubtab === state.adminSubTab;
@@ -1547,6 +1850,7 @@
                 $('setting-group-name').value = state.settings.groupName;
             }
             renderAdminPassageList();
+            renderAdminReadingList();
             renderAdminMemberList();
         }
 
@@ -1559,6 +1863,8 @@
 
             const countMap = {};
             state.entries.forEach(e => { countMap[e.memberId] = (countMap[e.memberId] || 0) + 1; });
+            const readCountMap = {};
+            state.bibleChecks.forEach(c => { readCountMap[c.memberId] = (readCountMap[c.memberId] || 0) + 1; });
 
             $('admin-member-list').innerHTML = state.members.map(m => {
                 const isMe = m.id === state.currentMemberId;
@@ -1578,7 +1884,9 @@
                                         ${hasPin ? 'PIN 설정됨' : 'PIN 미설정'}
                                     </span>
                                 </div>
-                                <p class="text-[11px] text-stone-500 mt-0.5">생년월일 ${escapeHTML(m.birthDate || '-')} · <span class="text-sage-700 font-semibold">묵상 ${countMap[m.id] || 0}회</span></p>
+                                <p class="text-[11px] text-stone-500 mt-0.5">
+                                    생년월일 ${escapeHTML(m.birthDate || '-')} · <span class="text-sage-700 font-semibold">묵상 ${countMap[m.id] || 0}회</span> · <span class="text-emerald-700 font-semibold">읽기 ${readCountMap[m.id] || 0}회</span>
+                                </p>
                             </div>
                         </div>
                         <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-stone-200/60">
@@ -1595,7 +1903,7 @@
 
             $('passage-filtered-count').textContent = filtered.length;
             if (filtered.length === 0) {
-                $('admin-passage-list').innerHTML = `<p class="text-xs text-stone-400 text-center py-5">이 기간에 등록된 말씀이 없습니다.</p>`;
+                $('admin-passage-list').innerHTML = `<p class="text-xs text-stone-400 text-center py-5">이 기간에 등록된 QT 말씀이 없습니다.</p>`;
                 return;
             }
 
@@ -1617,6 +1925,34 @@
                 </div>`).join('');
         }
 
+        function renderAdminReadingList() {
+            const allList = Object.values(state.bibleReadings).sort((a, b) => a.date.localeCompare(b.date));
+            const filtered = state.readingFilter === 'all' ? allList : allList.filter(r => r.date.startsWith(state.readingFilter));
+
+            $('reading-filtered-count').textContent = filtered.length;
+            if (filtered.length === 0) {
+                $('admin-reading-list').innerHTML = `<p class="text-xs text-stone-400 text-center py-5">이 기간에 등록된 읽기 분량이 없습니다.</p>`;
+                return;
+            }
+
+            const todayStr = getLocalDateString();
+            $('admin-reading-list').innerHTML = filtered.map(r => `
+                <div class="p-3 rounded-2xl border ${r.date === todayStr ? 'border-sage-400 bg-sage-50/50' : 'border-stone-200/70 bg-stone-50/80'} flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[11px] font-bold ${r.date === todayStr ? 'text-sage-700' : 'text-stone-500'}">${r.date}</span>
+                            ${r.date === todayStr ? '<span class="text-[10px] bg-sage-600 text-white px-1.5 py-0.5 rounded font-bold">오늘</span>' : ''}
+                        </div>
+                        <p class="text-xs font-bold text-stone-800 truncate mt-0.5">${escapeHTML(r.range)}</p>
+                        ${r.note ? `<p class="text-[11px] text-stone-500 truncate">${escapeHTML(r.note)}</p>` : ''}
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="editReadingInForm('${r.date}')" class="px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-[11px] font-semibold text-stone-600 hover:bg-stone-100">수정</button>
+                        <button type="button" onclick="deleteReading('${r.date}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-[11px] font-semibold text-rose-600 hover:bg-rose-100">삭제</button>
+                    </div>
+                </div>`).join('');
+        }
+
         window.editPassageInForm = (dateStr) => {
             const p = state.passages[dateStr];
             if (!p) return;
@@ -1634,6 +1970,27 @@
             try {
                 await deleteDoc(publicDoc('qt_passages', dateStr));
                 showToast(`${dateStr} 말씀을 삭제했습니다.`, "info");
+            } catch {
+                showToast("삭제에 실패했습니다.", "error");
+            }
+        };
+
+        window.editReadingInForm = (dateStr) => {
+            const r = state.bibleReadings[dateStr];
+            if (!r) return;
+            window.setReadingManageMode('single');
+            $('sr-date').value = r.date;
+            $('sr-range').value = r.range || '';
+            $('sr-note').value = r.note || '';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast(`${dateStr} 읽기 분량을 수정 모드로 불러왔습니다.`, "info");
+        };
+
+        window.deleteReading = async (dateStr) => {
+            if (!authUser) return;
+            try {
+                await deleteDoc(publicDoc('bible_readings', dateStr));
+                showToast(`${dateStr} 읽기 분량을 삭제했습니다.`, "info");
             } catch {
                 showToast("삭제에 실패했습니다.", "error");
             }
@@ -1701,7 +2058,6 @@
             }
         });
 
-        // 날짜 네비게이션 공통 바인딩
         function bindDateNav(prefix, stateKey, onChange) {
             $(`${prefix}-prev-day`).addEventListener('click', () => { state[stateKey] = addDays(state[stateKey], -1); onChange(); });
             $(`${prefix}-next-day`).addEventListener('click', () => { state[stateKey] = addDays(state[stateKey], 1); onChange(); });
@@ -1720,6 +2076,7 @@
             renderMonthlyGrid();
         });
 
+        // 묵상 등록/수정 (완료 시 입력창 비우기)
         $('qt-submit-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!authUser || !state.currentMemberId) return;
@@ -1744,6 +2101,7 @@
             }
         });
 
+        // QT 말씀 일괄 등록
         $('bulk-passages-save-btn').addEventListener('click', async () => {
             if (!authUser) return;
             const raw = $('bulk-passages-input').value.trim();
@@ -1766,12 +2124,13 @@
                     await batch.commit();
                 }
                 $('bulk-passages-input').value = '';
-                showToast(`총 ${items.length}일 치 말씀이 등록되었습니다!`);
+                showToast(`총 ${items.length}일 치 QT 말씀이 등록되었습니다!`);
             } catch {
                 showToast("일괄 등록 중 오류가 발생했습니다.", "error");
             }
         });
 
+        // QT 말씀 하루씩 등록
         $('single-passage-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!authUser) return;
@@ -1788,6 +2147,56 @@
                 $('sp-date').value = getLocalDateString();
             } catch {
                 showToast("말씀 저장에 실패했습니다.", "error");
+            }
+        });
+
+        // [신규] 말씀 읽기 분량 일괄 등록
+        $('bulk-readings-save-btn').addEventListener('click', async () => {
+            if (!authUser) return;
+            const raw = $('bulk-readings-input').value.trim();
+            if (!raw) return showToast("등록할 읽기 분량 목록을 입력해 주세요.", "error");
+
+            const items = raw.split('\n').map(l => l.trim()).filter(Boolean).reduce((acc, line) => {
+                const parts = line.split('|').map(p => p.trim());
+                if (parts.length >= 2 && /^\d{4}-\d{2}-\d{2}$/.test(parts[0]) && parts[1]) {
+                    acc.push({ date: parts[0], range: parts[1], note: parts.slice(2).join(' | ') });
+                }
+                return acc;
+            }, []);
+
+            if (items.length === 0) return showToast("형식을 확인해 주세요: YYYY-MM-DD | 읽기 분량 | 메모(선택)", "error");
+
+            try {
+                for (let i = 0; i < items.length; i += 400) {
+                    const batch = writeBatch(db);
+                    items.slice(i, i + 400).forEach(item => batch.set(publicDoc('bible_readings', item.date), item));
+                    await batch.commit();
+                }
+                $('bulk-readings-input').value = '';
+                showToast(`총 ${items.length}일 치 말씀 읽기 분량이 등록되었습니다!`);
+            } catch {
+                showToast("일괄 등록 중 오류가 발생했습니다.", "error");
+            }
+        });
+
+        // [신규] 말씀 읽기 분량 하루씩 등록
+        $('single-reading-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!authUser) return;
+            const date = $('sr-date').value;
+            const range = $('sr-range').value.trim();
+            if (!date || !range) return;
+            try {
+                await setDoc(publicDoc('bible_readings', date), {
+                    date,
+                    range,
+                    note: $('sr-note').value.trim()
+                });
+                showToast(`${date} 읽기 분량이 저장되었습니다.`);
+                e.target.reset();
+                $('sr-date').value = getLocalDateString();
+            } catch {
+                showToast("읽기 분량 저장에 실패했습니다.", "error");
             }
         });
 
@@ -1865,40 +2274,41 @@
 
         window.addEventListener('DOMContentLoaded', initApp);
     </script>
-<button id="pwa-install-btn" style="display:none; position:fixed; bottom:84px; left:50%; transform:translateX(-50%); z-index:9999; background:#2D5A43; color:#fff; border:none; border-radius:999px; padding:12px 22px; font-size:14px; font-weight:700; box-shadow:0 6px 20px rgba(0,0,0,0.22); cursor:pointer;">
-  📲 마르투스QT 앱으로 설치하기
-</button>
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));
-  }
 
-  let deferredPrompt = null;
-  const installBtn = document.getElementById('pwa-install-btn');
-  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
-  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    <!-- PWA 서비스 워커 및 설치 버튼 스크립트 -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));
+        }
 
-  if (!isStandalone && installBtn) {
-    installBtn.style.display = 'block';
+        let deferredPrompt = null;
+        const installBtn = document.getElementById('pwa-install-btn');
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+        const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
 
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-    });
+        if (!isStandalone && installBtn) {
+            installBtn.style.display = 'block';
 
-    installBtn.onclick = async function () {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
-        if (outcome === 'accepted') installBtn.style.display = 'none';
-        deferredPrompt = null;
-      } else if (isIos) {
-        alert('아이폰 앱 설치 방법:\n1. 사파리(Safari) 하단 공유 버튼(⬆️) 클릭\n2. [홈 화면에 추가] 선택\n3. 오른쪽 위 [추가] 클릭!');
-      } else {
-        alert('안드로이드 앱 설치 방법:\n1. 크롬 우측 상단 점 3개(⋮) 클릭\n2. [홈 화면에 추가] 또는 [앱 설치] 선택!');
-      }
-    };
-  }
-</script>
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+            });
+
+            installBtn.onclick = async function () {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    const { outcome } = await deferredPrompt.userChoice;
+                    if (outcome === 'accepted') installBtn.style.display = 'none';
+                    deferredPrompt = null;
+                } else {
+                    const guideEl = document.getElementById('pwa-guide-text');
+                    guideEl.textContent = isIos
+                        ? '아이폰 앱 설치 방법:\n1. 사파리(Safari) 하단 공유 버튼(⬆️) 클릭\n2. [홈 화면에 추가] 선택\n3. 오른쪽 위 [추가] 클릭!'
+                        : '안드로이드 앱 설치 방법:\n1. 크롬 우측 상단 점 3개(⋮) 클릭\n2. [홈 화면에 추가] 또는 [앱 설치] 선택!';
+                    document.getElementById('pwa-guide-modal').classList.remove('hidden');
+                }
+            };
+        }
+    </script>
 </body>
 </html>
