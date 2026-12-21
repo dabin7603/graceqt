@@ -968,18 +968,32 @@
             }
         }
 
+        let isPushBusy = false;
+        let pendingPushDelete = null;
+
+        function setPushBusy(busy) {
+            isPushBusy = busy;
+            const btn = $('push-toggle-btn');
+            if (!btn) return;
+            btn.disabled = busy;
+            btn.classList.toggle('opacity-50', busy);
+            btn.classList.toggle('animate-pulse', busy);
+            btn.classList.toggle('pointer-events-none', busy);
+        }
+
         window.togglePushNotification = async () => {
-            if (!authUser || !state.currentMemberId) return;
+            if (isPushBusy || !authUser || !state.currentMemberId) return;
 
             const existingDocId = storage.get(PUSH_TOKEN_DOC_KEY);
             if (existingDocId && ('Notification' in window) && Notification.permission === 'granted') {
-                // 알림 끄기
-                try {
-                    await deleteDoc(publicDoc('fcm_tokens', existingDocId));
-                } catch {}
+                // 알림 끄기: UI 즉시 반영, 서버 삭제는 백그라운드 처리
                 storage.set(PUSH_TOKEN_DOC_KEY, null);
                 updatePushButtonUI();
                 showToast("이 기기의 묵상 알림을 껐습니다.", "info");
+                const delPromise = deleteDoc(publicDoc('fcm_tokens', existingDocId)).catch(() => {});
+                pendingPushDelete = delPromise.finally(() => {
+                    if (pendingPushDelete === delPromise) pendingPushDelete = null;
+                });
                 return;
             }
 
@@ -989,16 +1003,23 @@
             if (!('Notification' in window) || !('serviceWorker' in navigator)) {
                 return showToast("이 브라우저는 푸시 알림을 지원하지 않습니다. (아이폰은 홈 화면에 추가 후 실행)", "error");
             }
-
-            const supported = await isMessagingSupported().catch(() => false);
-            if (!supported) {
-                return showToast("아이폰은 사파리에서 '홈 화면에 추가' 후 앱 안에서 알림을 켜주세요.", "error");
+            if (Notification.permission === 'denied') {
+                return showToast("알림 권한이 차단되어 있습니다. 브라우저 설정에서 허용해 주세요.", "error");
             }
 
+            setPushBusy(true);
             try {
-                const permission = await Notification.requestPermission();
+                // iOS Safari 사용자 제스처 유지를 위해 다른 await 전에 권한 요청 먼저 실행
+                const permission = Notification.permission === 'granted'
+                    ? 'granted'
+                    : await Notification.requestPermission();
                 if (permission !== 'granted') {
                     return showToast("알림 권한이 거부되었습니다. 브라우저 설정에서 허용해 주세요.", "error");
+                }
+
+                const supported = await isMessagingSupported().catch(() => false);
+                if (!supported) {
+                    return showToast("아이폰은 사파리에서 '홈 화면에 추가' 후 앱 안에서 알림을 켜주세요.", "error");
                 }
 
                 const swReg = await navigator.serviceWorker.register('/firebase-messaging-sw.js', {
@@ -1030,6 +1051,8 @@
                     return showToast("알림 토큰을 발급받지 못했습니다. 잠시 후 다시 시도해 주세요.", "error");
                 }
 
+                if (pendingPushDelete) await pendingPushDelete;
+
                 const docId = `tok_${state.currentMemberId}_${token.slice(-16).replace(/[^a-zA-Z0-9]/g, '')}`;
                 await setDoc(publicDoc('fcm_tokens', docId), {
                     token,
@@ -1043,6 +1066,8 @@
             } catch (err) {
                 console.error("Push setup error:", err);
                 showToast("알림 설정 중 오류가 발생했습니다.", "error");
+            } finally {
+                setPushBusy(false);
             }
         };
 
