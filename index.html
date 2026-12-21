@@ -867,7 +867,7 @@
         };
 
         // ★ [필수] Firebase 콘솔 > 프로젝트 설정 > 클라우드 메시징 > 웹 푸시 인증서 키 쌍을 여기에 붙여넣으세요!
-        const VAPID_KEY = "여기에_VAPID_키_붙여넣기";
+        const VAPID_KEY = "BHe3m9KXUf9VsBBHUUblC-KBVbX8TE9YBe1YSLz42HGn-W75zWxQx9ept6ZX4rcc1QBn80OEkJrVwZ2Kin55v7c";
 
         // 새 그룹 전용 데이터 방 ID (기존 마르투스QT와 완전히 분리)
         const appId = 'graceqt-app';
@@ -1001,8 +1001,24 @@
                     return showToast("알림 권한이 거부되었습니다. 브라우저 설정에서 허용해 주세요.", "error");
                 }
 
-                const swReg = await navigator.serviceWorker.register('/firebase-messaging-sw.js');
-                await navigator.serviceWorker.ready;
+                const swReg = await navigator.serviceWorker.register('/firebase-messaging-sw.js', {
+                    scope: '/firebase-cloud-messaging-push-scope'
+                });
+                const sw = swReg.active || swReg.installing || swReg.waiting;
+                if (sw && sw.state !== 'activated') {
+                    await new Promise((resolve) => {
+                        const timer = setTimeout(resolve, 4000);
+                        const onState = () => {
+                            if (sw.state === 'activated' || sw.state === 'redundant') {
+                                clearTimeout(timer);
+                                sw.removeEventListener('statechange', onState);
+                                resolve();
+                            }
+                        };
+                        sw.addEventListener('statechange', onState);
+                        onState();
+                    });
+                }
 
                 if (!messaging) messaging = getMessaging(app);
                 const token = await getToken(messaging, {
