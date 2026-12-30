@@ -61,7 +61,7 @@ module.exports = async (req, res) => {
         generationConfig: {
           temperature: 0.1,
           responseMimeType: 'application/json',
-          thinkingConfig: { thinkingBudget: 0 },
+          thinkingConfig: { thinkingLevel: 'MINIMAL' },
         },
       }),
     });
