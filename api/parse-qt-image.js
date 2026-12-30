@@ -24,7 +24,7 @@ module.exports = async (req, res) => {
     }
 
     const base64Data = rawImage.includes(',') ? rawImage.split(',')[1] : rawImage;
-    const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+    const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
     const prompt = [
