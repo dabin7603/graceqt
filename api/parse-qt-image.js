@@ -28,17 +28,16 @@ module.exports = async (req, res) => {
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
     const prompt = [
-      '첨부한 한국어 QT(큐티) 책/전자책 페이지 사진에서 아래 3가지만 정확히 추출해 JSON으로 응답해 주세요.',
+      '첨부한 한국어 QT(큐티) 책/전자책 페이지 사진에서 아래 2가지만 정확히 추출해 JSON으로 응답해 주세요.',
       '규칙:',
-      '1. 날짜(date)는 추출하지 마세요. (사용자가 직접 선택한 날짜를 사용합니다.)',
-      '2. title: 상단 큰 제목(예: "예수님과 같은 섬김")만 넣으세요.',
-      '3. reference: 성경 본문 범위(예: "요한삼서 1장 9~15절")만 넣으세요.',
-      '4. body: 왼쪽 "성경 본문" 영역의 실제 성경 구절만 추출하세요.',
-      '   - 오른쪽 "해설" 영역은 반드시 제외하세요.',
-      '   - "묵상을 위한 기도", 찬송가 정보, 페이지 번호, 소제목, 대각선 워터마크(예: KYOBO eBook, 숫자, 날짜)는 모두 제외하세요.',
-      '   - 각 절은 번호로 시작하고 절마다 줄바꿈(\\n)하여 정리하세요. (예: "9 내가 두어 자를...")',
-      '5. 반드시 아래 JSON 형식으로만 응답하고 다른 설명은 쓰지 마세요:',
-      '{"title":"","reference":"","body":""}'
+      '1. 날짜(date)와 제목(title)은 추출하지 마세요. (사용자가 직접 선택한 날짜를 사용하며 제목은 사용하지 않습니다.)',
+      '2. reference: 상단 성경 본문 범위(예: "사도행전 1장 1~14절")만 넣으세요.',
+      '3. body: 왼쪽 성경 본문 영역의 실제 성경 구절만 추출하세요.',
+      '   - 오른쪽 해설 영역은 반드시 제외하세요.',
+      '   - "성경 노트", "묵상을 위한 기도", 찬송가 정보, 페이지 번호, 단락 소제목(예: "예수님의 마지막 가르침"), 대각선 워터마크(예: KYOBO eBook, 숫자, 날짜)는 모두 제외하세요.',
+      '   - 각 절은 번호로 시작하고 절마다 줄바꿈(\\n)하여 정리하세요. (예: "1 데오빌로여 내가 먼저 쓴 글에는...")',
+      '4. 반드시 아래 JSON 형식으로만 응답하고 다른 설명은 쓰지 마세요:',
+      '{"reference":"","body":""}'
     ].join('\n');
 
     const response = await fetch(endpoint, {
@@ -87,7 +86,6 @@ module.exports = async (req, res) => {
     const parsed = JSON.parse(cleaned || '{}');
     return res.status(200).json({
       ok: true,
-      title: String(parsed.title || '').trim(),
       reference: String(parsed.reference || '').trim(),
       body: String(parsed.body || '').trim(),
     });
